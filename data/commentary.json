@@ -1,0 +1,51 @@
+{
+  "reviewedOn": "2026-12-14",
+  "campaigns": {
+    "120250426169060241": {
+      "findings": [
+        {
+          "title": "First attributed purchase in week two",
+          "body": "From 7 to 13 December the SXS campaign spent NZ$143.58 for 1 Meta attributed purchase (NZ$667 value), 10 add to carts and 187 landing page views. Campaign to date, since 3 December, it has spent NZ$199.53. One purchase is too few to judge cost per purchase yet."
+        },
+        {
+          "title": "Add to carts are the early signal",
+          "body": "All 10 add to carts so far came from the SXS video and the side by side static. Until purchases build up, add to carts and cost per landing page view are the better guide to which creative is working."
+        }
+      ],
+      "nextSteps": [
+        {
+          "title": "Check the purchase against the store",
+          "body": "Confirm the Meta attributed purchase matches an order in the Hyway store before relying on purchase figures."
+        },
+        {
+          "title": "Let the creative test run",
+          "body": "Keep the video, static and carousel running on the same copy so the test compares creative, and review again once there are more purchases."
+        }
+      ],
+      "budget": [
+        { "value": "NZ$20/day", "label": "Planned media budget for the trial" }
+      ]
+    },
+    "120249465359630241": {
+      "findings": [
+        {
+          "title": "More page views at a similar cost",
+          "body": "From 7 to 13 December Machine Match spent NZ$139.58 for 271 landing page views (NZ$0.52 each), up from 214 page views on NZ$118.76 (NZ$0.55 each) the week before."
+        },
+        {
+          "title": "Most clicks reach the page",
+          "body": "In the latest seven days, 271 of 312 link clicks loaded the Machine Match page, so the click to page step is healthy."
+        }
+      ],
+      "nextSteps": [
+        {
+          "title": "Add the how to screen recording",
+          "body": "Launch the new screen recording ad that walks through the pick, enter and see steps once it is approved, and compare its cost per landing page view with the current ads."
+        }
+      ],
+      "budget": [
+        { "value": "NZ$20/day", "label": "Current daily budget" }
+      ]
+    }
+  }
+}

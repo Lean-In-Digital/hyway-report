@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hyway Ramps | Meta Ads Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261214">
+  <style>.hero__wordmark{font-size:2rem;font-weight:700;letter-spacing:.02em;color:#fff}</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--light">Hyway Ramps × Elevate Marketing</p>
+      <div class="hero__title">
+        <span class="hero__wordmark">HYWAY</span>
+        <span class="hero__title-text">Meta Ads Performance</span>
+      </div>
+      <p class="hero__sub" id="hero-sub">Loading the latest figures…</p>
+      <div class="hero__meta">
+        <span class="pill" id="updated">Data last updated: …</span>
+        <span class="hero__note">All figures NZD</span>
+      </div>
+
+      <div class="platform-tabs" id="campaign-tabs" role="tablist" aria-label="Campaign"></div>
+
+      <div class="hero__foot">
+        <span class="eyebrow eyebrow--light">Prepared by</span>
+        <img src="assets/lid-logo-light.png" alt="Lean In Digital Marketing">
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="notice" id="stale" hidden></div>
+
+    <div class="range" aria-label="Date range">
+      <p class="range__label">Date range</p>
+      <div class="period-toggle" id="range-presets"></div>
+      <form class="range__custom" id="range-custom" hidden>
+        <label>From <input type="date" id="range-from" required></label>
+        <label>To <input type="date" id="range-to" required></label>
+        <button type="submit" class="range__apply">Apply</button>
+        <span class="range__error" id="range-error" role="alert"></span>
+      </form>
+      <p class="range__note" id="range-note"></p>
+    </div>
+
+    <section class="section" aria-labelledby="results-title">
+      <p class="eyebrow" id="results-eyebrow">Campaign results</p>
+      <h2 id="results-title">Loading…</h2>
+      <p class="section__sub" id="results-sub"></p>
+      <div class="kpis" id="kpis"></div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="funnel-title">
+      <p class="eyebrow">The funnel</p>
+      <h2 id="funnel-title">Funnel overview</h2>
+      <p class="section__sub" id="funnel-sub"></p>
+      <div class="funnel" id="meta-funnel"></div>
+    </section>
+
+    <section class="section" aria-labelledby="momentum-title">
+      <p class="eyebrow">Momentum</p>
+      <h2 id="momentum-title">Compared with the previous period</h2>
+      <p class="section__sub" id="momentum-sub"></p>
+      <div class="compare" id="compare"></div>
+      <p class="fineprint">Meta keeps attributing purchases for several days after an ad is seen, so the most recent days can still rise.</p>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="adsets-title">
+      <p class="eyebrow">Ad set performance</p>
+      <h2 id="adsets-title">Ad sets</h2>
+      <p class="section__sub" id="adsets-sub"></p>
+      <div class="adsets" id="adsets"></div>
+      <div class="share" id="share"></div>
+    </section>
+
+    <section class="section" aria-labelledby="top-title">
+      <p class="eyebrow">Top performing ads</p>
+      <div class="section__head">
+        <h2 id="top-title">Leading ads</h2>
+        <span class="period-pill" id="ads-period"></span>
+      </div>
+      <p class="section__sub" id="ads-sub"></p>
+      <div class="top-ads" id="top-ads"></div>
+    </section>
+
+    <section class="section" aria-labelledby="all-title">
+      <p class="eyebrow">Every ad</p>
+      <h2 id="all-title">All ads</h2>
+      <p class="section__sub" id="all-ads-sub"></p>
+      <div class="table-wrap">
+        <table class="table" id="ads-table">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-title">
+      <p class="eyebrow">Findings and recommendations</p>
+      <h2 id="next-title">What we do next</h2>
+      <p class="section__sub" id="reviewed"></p>
+      <div class="next">
+        <div class="next__lists">
+          <h3 class="list-title">Findings</h3>
+          <ol class="steps steps--plain" id="findings"></ol>
+          <h3 class="list-title">Next steps</h3>
+          <ol class="steps" id="next-steps"></ol>
+        </div>
+        <aside class="budget" id="budget" aria-label="Budget"></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p class="fineprint">Purchases and add to carts are the conversions Meta attributes to each campaign, using each ad set's own attribution setting. They can include view-through and delayed conversions and may not match the Hyway store's own orders. CTR uses all clicks; link CTR uses link clicks. Funnel good/watch/poor indicators are Lean In Digital's own benchmarks, for a quick read only.</p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261214"></script>
+</body>
+</html>
