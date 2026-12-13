@@ -40,7 +40,12 @@ jobs:
       - name: Pull latest Meta figures
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-        run: node scripts/fetch-meta.mjs
+        run: |
+          if [ -z "$META_ACCESS_TOKEN" ]; then
+            echo "::warning::META_ACCESS_TOKEN is not set, publishing the figures already in data/."
+          else
+            node scripts/fetch-meta.mjs
+          fi
 
       - name: Validate
         run: node scripts/validate.mjs
