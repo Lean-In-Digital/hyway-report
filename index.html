@@ -9,7 +9,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261214">
-  <style>.hero__wordmark{font-size:2rem;font-weight:700;letter-spacing:.02em;color:#fff}</style>
+  <style>
+    .hero__wordmark{font-size:2rem;font-weight:700;letter-spacing:.02em;color:#fff}
+    .benchmark{margin:12px 0 0;font-size:.9rem;color:#475569}
+    .benchmark strong{color:#0f172a}
+    .aud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:20px}
+    .aud-card{border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;background:#fff}
+    .aud-card h3{margin:0 0 12px;font-size:1rem}
+    .aud-row{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:10px;margin:8px 0;font-size:.88rem}
+    .aud-row .bar{height:10px;border-radius:5px;background:#e2e8f0;overflow:hidden}
+    .aud-row .bar span{display:block;height:100%;background:#2b59d1;border-radius:5px}
+    .aud-row .n{text-align:right;font-variant-numeric:tabular-nums;color:#334155}
+    .aud-note{font-size:.8rem;color:#64748b;margin:10px 0 0}
+  </style>
 </head>
 <body>
   <header class="hero">
@@ -55,6 +67,7 @@
       <p class="section__sub" id="results-sub"></p>
       <div class="kpis" id="kpis"></div>
       <div class="stats" id="stats"></div>
+      <p class="benchmark" id="benchmark" hidden></p>
     </section>
 
     <section class="section section--tint" aria-labelledby="funnel-title">
@@ -70,6 +83,19 @@
       <p class="section__sub" id="momentum-sub"></p>
       <div class="compare" id="compare"></div>
       <p class="fineprint">Meta keeps attributing purchases for several days after an ad is seen, so the most recent days can still rise.</p>
+    </section>
+
+    <section class="section" aria-labelledby="aud-title">
+      <p class="eyebrow">Audience</p>
+      <h2 id="aud-title">Who the ads are reaching</h2>
+      <p class="section__sub" id="aud-sub"></p>
+      <div id="aud-body">
+        <div class="aud-grid">
+          <div class="aud-card"><h3>Gender</h3><div id="aud-gender"></div></div>
+          <div class="aud-card"><h3>Age</h3><div id="aud-age"></div></div>
+          <div class="aud-card"><h3>Top regions</h3><div id="aud-regions"></div></div>
+        </div>
+      </div>
     </section>
 
     <section class="section section--tint" aria-labelledby="adsets-title">
@@ -124,6 +150,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261214"></script>
+  <script src="app.js?v=20261214b"></script>
 </body>
 </html>

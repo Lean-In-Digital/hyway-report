@@ -47,7 +47,7 @@
   };
   var STAGE_LABELS = { impressions: "Impressions", linkClicks: "Link clicks", landingPageViews: "Landing page views", addToCart: "Add to cart", purchases: "Purchases" };
 
-  var meta, commentary, range, campaignId, camp, goal;
+  var meta, commentary, extra, range, campaignId, camp, goal;
   var FIELDS;
 
   function zero() { var t = {}; FIELDS.forEach(function (f) { t[f] = 0; }); return t; }
@@ -208,6 +208,24 @@
   }
   function stat(v, l) { return '<div class="stat"><div class="stat__value">' + esc(v) + '</div><div class="stat__label">' + esc(l) + "</div></div>"; }
 
+  // Reach and audience breakdowns come from data/meta-extra.json, which holds one set per preset
+  // range (they can't be added up from daily rows). Custom ranges have none.
+  function extraFor(p) {
+    if (!extra || !extra.campaigns || range.preset === "custom") return null;
+    var e = (extra.campaigns[campaignId] || {})[range.preset];
+    return e && e.from === p.from && e.to === p.to ? e : null;
+  }
+
+  function benchmarkLine(t) {
+    var b = ((commentary.campaigns || {})[campaignId] || {}).benchmark;
+    var el = $("benchmark");
+    if (!b || !t.landingPageViews) { el.hidden = true; return; }
+    var now = t.spend / t.landingPageViews, diff = ((now - b.costPerLpv) / b.costPerLpv) * 100;
+    var word = Math.abs(diff) < 3 ? "in line with" : diff < 0 ? nf0.format(Math.abs(diff)) + "% lower than" : nf0.format(diff) + "% higher than";
+    el.hidden = false;
+    el.innerHTML = "<strong>Cost per landing page view " + money(now) + "</strong>, " + esc(word) + " " + esc(b.label) + " (" + money(b.costPerLpv) + ").";
+  }
+
   function renderResults(p) {
     var t = p.totals, x = derive(t);
     $("results-eyebrow").textContent = camp.label;
@@ -218,14 +236,17 @@
       kpis = [card(int(t.purchases), "Purchases", true), card(money(x.cost), "Cost per purchase", true), card(moneyShort(t.spend), "Spend"),
         card(money(t.purchaseValue), "Purchase value"), card(x.roas == null ? "–" : nf2.format(x.roas) + "x", "ROAS")];
       stats = [stat(int(t.impressions), "Impressions"), stat(int(t.linkClicks), "Link clicks"), stat(pct(x.linkCtr), "Link CTR"),
-        stat(int(t.landingPageViews), "Landing page views"), stat(int(t.addToCart), "Add to cart"), stat(money(ratio(t.spend, t.addToCart)), "Cost per add to cart")];
+        stat(int(t.landingPageViews), "Landing page views"), stat(money(ratio(t.spend, t.landingPageViews)), "Cost per landing page view"), stat(int(t.addToCart), "Add to cart")];
     } else {
       kpis = [card(int(t.landingPageViews), "Landing page views", true), card(money(x.cost), "Cost per landing page view", true), card(moneyShort(t.spend), "Spend")];
       stats = [stat(int(t.impressions), "Impressions"), stat(money(x.cpm), "CPM"), stat(int(t.linkClicks), "Link clicks"),
         stat(pct(x.linkCtr), "Link CTR"), stat(money(x.cpc), "Cost per link click"), stat(pct(ratio(t.landingPageViews, t.linkClicks) == null ? null : ratio(t.landingPageViews, t.linkClicks) * 100), "Clicks that loaded the page")];
     }
+    var e = extraFor(p);
+    stats.unshift(stat(e ? int(e.reach) : "–", "Reach"), stat(e && e.reach ? nf2.format(e.impressions / e.reach) : "–", "Frequency"));
     $("kpis").innerHTML = kpis.join("");
     $("stats").innerHTML = stats.join("");
+    benchmarkLine(t);
   }
 
   var STATUS_LABELS = { great: "Great, above average", good: "Good, on track", watch: "Ok, watch", poor: "Low, take action" };
@@ -368,17 +389,51 @@
     } else $("budget").hidden = true;
   }
 
+  function bars(rows, total) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r.v; }).concat([1]));
+    return rows.map(function (r) {
+      return '<div class="aud-row"><span>' + esc(r.label) + '</span><div class="bar"><span style="width:' + (r.v / max * 100).toFixed(1) + '%"></span></div><span class="n">' +
+        (total ? nf0.format(r.v / total * 100) + "%" : "–") + "</span></div>";
+    }).join("");
+  }
+
+  function renderAudience(p) {
+    var e = extraFor(p);
+    if (!e) {
+      $("aud-sub").textContent = range.preset === "custom"
+        ? "Audience breakdowns are available for the preset date ranges only. Pick one above to see them."
+        : "Audience breakdowns for this range will appear after the next overnight refresh.";
+      $("aud-body").hidden = true;
+      return;
+    }
+    $("aud-body").hidden = false;
+    $("aud-sub").textContent = rangeDates(p) + ". Gender and age are shares of landing page views. Regions are shares of link clicks, because Meta doesn't report page views by region.";
+    var byG = {}, byA = {}, lpv = 0;
+    e.ageGender.forEach(function (r) {
+      byG[r.gender] = (byG[r.gender] || 0) + r.landingPageViews;
+      byA[r.age] = (byA[r.age] || 0) + r.landingPageViews;
+      lpv += r.landingPageViews;
+    });
+    var gl = { male: "Male", female: "Female", unknown: "Unknown" };
+    $("aud-gender").innerHTML = bars(["male", "female", "unknown"].filter(function (g) { return byG[g]; }).map(function (g) { return { label: gl[g], v: byG[g] }; }), lpv);
+    $("aud-age").innerHTML = bars(Object.keys(byA).sort().map(function (a) { return { label: a, v: byA[a] }; }), lpv);
+    var clicks = e.regions.reduce(function (s, r) { return s + r.linkClicks; }, 0);
+    var top = e.regions.filter(function (r) { return r.region !== "Unknown"; }).sort(function (a, b) { return b.linkClicks - a.linkClicks; }).slice(0, 6);
+    $("aud-regions").innerHTML = bars(top.map(function (r) { return { label: r.region.replace(/ Region$/, ""), v: r.linkClicks }; }), clicks) +
+      '<p class="aud-note">Top 6 of ' + e.regions.length + " regions.</p>";
+  }
+
   function renderAll() {
     var p = aggregate(range.from, range.to);
-    renderResults(p); renderFunnel(p); renderMomentum(p); renderAdsets(p); renderAds(p);
+    renderResults(p); renderFunnel(p); renderMomentum(p); renderAudience(p); renderAdsets(p); renderAds(p);
   }
 
   function load(path) {
     return fetch(path + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(path + " returned " + r.status); return r.json(); });
   }
 
-  Promise.all([load("data/meta-daily.json"), load("data/commentary.json")]).then(function (res) {
-    meta = res[0]; commentary = res[1]; FIELDS = meta.fields;
+  Promise.all([load("data/meta-daily.json"), load("data/commentary.json"), load("data/meta-extra.json").catch(function () { return null; })]).then(function (res) {
+    meta = res[0]; commentary = res[1]; extra = res[2]; FIELDS = meta.fields;
     setupControls();
     setCampaign(campaignFromKey(readHash().c), false);
     window.addEventListener("hashchange", function () {

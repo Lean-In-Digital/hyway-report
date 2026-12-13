@@ -12,6 +12,7 @@ let d;
 try {
   d = read("meta-daily.json");
   read("commentary.json");
+  try { read("meta-extra.json"); } catch (e) { if (e.code !== "ENOENT") throw e; }
 } catch (e) {
   console.error("Could not parse JSON:", e.message);
   process.exit(1);

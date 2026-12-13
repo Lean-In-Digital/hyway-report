@@ -205,3 +205,62 @@ const out = {
 
 writeFileSync(OUT, JSON.stringify(out) + "\n");
 console.log(`Wrote ${rows.length} daily rows, ${since} to ${until}: ${sum.purchases} purchases, ${sum.landingPageViews} landing page views, NZ$${sum.spend.toFixed(2)} spend, ${Object.keys(ads).length} ads.`);
+
+// ---------- audience extras: reach, age and gender, regions ----------
+// Reach and breakdowns can't be added up from daily rows, so they are fetched for each preset
+// date range the page offers and written to data/meta-extra.json. If this part fails, the
+// main figures above are already saved and the previous extras file is kept.
+const EXTRA_OUT = new URL("../data/meta-extra.json", import.meta.url);
+
+function presetRanges(start, end) {
+  const out = {};
+  for (const n of [3, 7, 14, 30]) out["last" + n] = { from: start > addDays(end, 1 - n) ? start : addDays(end, 1 - n), to: end };
+  const firstThis = end.slice(0, 8) + "01";
+  out.thisMonth = { from: start > firstThis ? start : firstThis, to: end };
+  const lastPrev = addDays(firstThis, -1);
+  if (lastPrev >= start) { const f = lastPrev.slice(0, 8) + "01"; out.lastMonth = { from: start > f ? start : f, to: lastPrev }; }
+  out.toDate = { from: start, to: end };
+  return out;
+}
+
+function slim(r) {
+  const m = metricsOf(r);
+  return { impressions: m.impressions, linkClicks: m.linkClicks, landingPageViews: m.landingPageViews, purchases: m.purchases, spend: m.spend };
+}
+
+async function extrasFor(campaignId, range) {
+  const base = {
+    ...COMMON,
+    fields: "campaign_id,reach,impressions,inline_link_clicks,actions,action_values,spend",
+    filtering: [{ field: "campaign.id", operator: "EQUAL", value: campaignId }],
+    level: "campaign",
+    time_range: { since: range.from, until: range.to }
+  };
+  const [total, ageGender, regions] = await Promise.all([
+    allPages(insightsUrl(base)),
+    allPages(insightsUrl({ ...base, breakdowns: "age,gender" })),
+    allPages(insightsUrl({ ...base, breakdowns: "region" }))
+  ]);
+  return {
+    from: range.from,
+    to: range.to,
+    reach: Number(total[0]?.reach) || 0,
+    impressions: Number(total[0]?.impressions) || 0,
+    ageGender: ageGender.map((r) => ({ age: r.age, gender: r.gender, ...slim(r) })),
+    regions: regions.map((r) => ({ region: r.region, ...slim(r) }))
+  };
+}
+
+try {
+  const extra = { updatedAt: out.updatedAt, through: until, campaigns: {} };
+  for (const id of CAMPAIGN_IDS) {
+    extra.campaigns[id] = {};
+    for (const [key, range] of Object.entries(presetRanges(CONFIG.campaigns[id].start, until))) {
+      extra.campaigns[id][key] = await extrasFor(id, range);
+    }
+  }
+  writeFileSync(EXTRA_OUT, JSON.stringify(extra) + "\n");
+  console.log("Wrote audience extras (reach, age and gender, regions).");
+} catch (e) {
+  console.warn(`::warning::Audience extras not updated: ${e.message}`);
+}

@@ -23,8 +23,15 @@
         }
       ],
       "budget": [
-        { "value": "NZ$20/day", "label": "Planned media budget for the trial" }
-      ]
+        {
+          "value": "NZ$20/day",
+          "label": "Planned media budget for the trial"
+        }
+      ],
+      "benchmark": {
+        "label": "last summer's side by side ad set, which optimised for page views rather than purchases (Nov to Dec 2025)",
+        "costPerLpv": 0.54
+      }
     },
     "120249465359630241": {
       "findings": [
@@ -44,8 +51,15 @@
         }
       ],
       "budget": [
-        { "value": "NZ$20/day", "label": "Current daily budget" }
-      ]
+        {
+          "value": "NZ$20/day",
+          "label": "Current daily budget"
+        }
+      ],
+      "benchmark": {
+        "label": "last summer's ramp traffic campaigns combined (Oct 2025 to Jan 2026)",
+        "costPerLpv": 0.52
+      }
     }
   }
 }
