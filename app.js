@@ -268,11 +268,13 @@
       var small = s === "addToCart" || s === "purchases";
       if (small && t[steps[i - 1]] < 20) status = null; // too few to judge
       var width = Math.max(6, (v / max) * 100);
+      var note = s === "landingPageViews" && r != null && r > 100 ? "Above 100% because Meta counts repeat visits and page loads from other parts of the ad, such as carousel cards, as landing page views, while link clicks only count taps on the ad's link." : null;
       return '<div class="funnel__row"><div class="funnel__meta"><div class="funnel__step">' + String(i + 1).padStart(2, "0") + "</div>" +
         '<div><div class="funnel__label">' + esc(STAGE_LABELS[s]) + '</div><div class="funnel__value">' + int(v) + "</div></div></div>" +
         '<div class="funnel__bar-col"><div class="funnel__bar-wrap"><div class="funnel__bar' + (status ? " funnel__bar--" + status : "") + '" style="width:' + width.toFixed(1) + '%"></div></div>' +
         (i ? '<div class="funnel__rate' + (status ? " funnel__rate--" + status : "") + '">' + esc(pct(r) + RATE_TEXT[s]) +
           (status ? ' <span class="funnel__status funnel__status--' + status + '">' + STATUS_LABELS[status] + "</span>" : "") + "</div>" : "") +
+        (note ? '<div class="funnel__note">' + esc(note) + "</div>" : "") +
         "</div></div>";
     }).join("");
     $("meta-funnel").innerHTML = '<div class="funnel-diagram">' + html + "</div>";
@@ -389,7 +391,7 @@
   function renderCommentary() {
     var c = (commentary.campaigns || {})[campaignId] || {};
     var reviewed = commentary.reviewedOn;
-    $("reviewed").textContent = reviewed ? "Written by Elevate Marketing on " + dateLong(reviewed) + ". The figures above update daily; this commentary is updated when we review the account." : "";
+    $("reviewed").textContent = reviewed ? "Written by Elevate Marketing on " + dateLong(reviewed) + "." : "";
     function items(list) { return (list || []).map(function (s) { return "<li><div><h4>" + esc(s.title) + "</h4><p>" + esc(s.body) + "</p></div></li>"; }).join(""); }
     $("findings").innerHTML = items(c.findings);
     $("next-steps").innerHTML = items(c.nextSteps);

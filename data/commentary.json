@@ -46,8 +46,16 @@
       ],
       "nextSteps": [
         {
-          "title": "Add the how to screen recording",
-          "body": "Launch the new screen recording ad that walks through the pick, enter and see steps once it is approved, and compare its cost per landing page view with the current ads."
+          "title": "Keep a close eye on delivery and cost",
+          "body": "Monitor daily spend, landing page views and cost per landing page view. Spend dipped to NZ$9.87 on 14 December against the usual NZ$20 a day, so we'll watch that it recovers and look into delivery if it stays low."
+        },
+        {
+          "title": "Check the tracking on the Machine Match tool",
+          "body": "Confirm the Meta pixel is firing correctly on ramps.hyway.co.nz, including page views and any match or enquiry steps, so we can see what visitors do after they land, not just that they arrived."
+        },
+        {
+          "title": "Prepare fresh creative, including a static version",
+          "body": "The earlier static ads (30 Sept to 30 Nov) had a higher link click through rate than the current video (1.17% to 1.34% against 1.06%), while the video is slightly cheaper per landing page view (NZ$0.53 against NZ$0.55 to NZ$0.60). We'll prepare a new static to run alongside the video and the planned how to screen recording, and compare them over the same dates."
         }
       ],
       "budget": [
