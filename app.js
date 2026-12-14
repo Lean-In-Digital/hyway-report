@@ -234,13 +234,13 @@
     var kpis, stats;
     if (goal.key === "purchases") {
       kpis = [card(int(t.purchases), "Purchases", true), card(money(x.cost), "Cost per purchase", true), card(moneyShort(t.spend), "Spend"),
-        card(money(t.purchaseValue), "Purchase value"), card(x.roas == null ? "–" : nf2.format(x.roas) + "x", "ROAS")];
+        card(money(t.purchaseValue), "Purchase value"), card(x.roas == null ? "–" : nf2.format(x.roas) + "x", "ROAS"), card(int(t.addToCart), "Add to cart")];
       stats = [stat(int(t.impressions), "Impressions"), stat(int(t.linkClicks), "Link clicks"), stat(pct(x.linkCtr), "Link CTR"),
-        stat(int(t.landingPageViews), "Landing page views"), stat(money(ratio(t.spend, t.landingPageViews)), "Cost per landing page view"), stat(int(t.addToCart), "Add to cart")];
+        stat(int(t.landingPageViews), "Landing page views")];
     } else {
       kpis = [card(int(t.landingPageViews), "Landing page views", true), card(money(x.cost), "Cost per landing page view", true), card(moneyShort(t.spend), "Spend")];
-      stats = [stat(int(t.impressions), "Impressions"), stat(money(x.cpm), "CPM"), stat(int(t.linkClicks), "Link clicks"),
-        stat(pct(x.linkCtr), "Link CTR"), stat(money(x.cpc), "Cost per link click"), stat(pct(ratio(t.landingPageViews, t.linkClicks) == null ? null : ratio(t.landingPageViews, t.linkClicks) * 100), "Clicks that loaded the page")];
+      stats = [stat(int(t.impressions), "Impressions"), stat(int(t.linkClicks), "Link clicks"), stat(pct(x.linkCtr), "Link CTR"),
+        stat(money(x.cpc), "Cost per link click")];
     }
     var e = extraFor(p);
     stats.unshift(stat(e ? int(e.reach) : "–", "Reach"), stat(e && e.reach ? nf2.format(e.impressions / e.reach) : "–", "Frequency"));
@@ -334,6 +334,15 @@
     } else $("share").innerHTML = "";
   }
 
+  // Ad previews, matched on the start of the ad name in Meta.
+  var AD_SHOTS = [
+    [/^Ad #1 Static/i, "assets/ad-1-static-sxs.png"],
+    [/^Ad #2 - SXS Video/i, "assets/ad-2-video-sxs.png"],
+    [/^Ad #3 Static/i, "assets/ad-3-static-natural.png"],
+    [/^Ad #4 Carousel/i, "assets/ad-4-carousel.png"]
+  ];
+  function adShot(name) { for (var i = 0; i < AD_SHOTS.length; i++) if (AD_SHOTS[i][0].test(name)) return AD_SHOTS[i][1]; return null; }
+
   function renderAds(p) {
     var sets = meta.adsets;
     $("ads-period").textContent = rangeDates(p);
@@ -357,7 +366,8 @@
       var grid = isSales
         ? [mini(moneyShort(a.spend), "Spent"), mini(int(a.landingPageViews), "Page views"), mini(money(ratio(a.spend, a.landingPageViews)), "Cost per page view"), mini(int(a.impressions), "Impressions"), mini(int(a.linkClicks), "Link clicks"), mini(pct(x.linkCtr), "Link CTR")]
         : [mini(int(a.landingPageViews), "Page views"), mini(moneyShort(a.spend), "Spent"), mini(int(a.impressions), "Impressions"), mini(int(a.linkClicks), "Link clicks"), mini(pct(x.linkCtr), "Link CTR"), mini(money(x.cpc), "Cost per click")];
-      return '<article class="ad-card"><div class="ad-card__rank">' + String(i + 1).padStart(2, "0") + " · " + esc(sets[a.adsetId] ? sets[a.adsetId].name : "") + "</div>" +
+      var shot = adShot(a.name);
+      return '<article class="ad-card">' + (shot ? '<img class="ad-card__shot" src="' + esc(shot) + '" alt="' + esc(a.name) + ' ad preview">' : "") + '<div class="ad-card__rank">' + String(i + 1).padStart(2, "0") + " · " + esc(sets[a.adsetId] ? sets[a.adsetId].name : "") + "</div>" +
         "<h3>" + esc(a.name) + "</h3>" + head + '<div class="ad-card__grid">' + grid.join("") + "</div></article>";
     }).join("") : '<p class="section__sub">Not enough delivery in this date range to rank ads.</p>';
 
@@ -379,7 +389,7 @@
   function renderCommentary() {
     var c = (commentary.campaigns || {})[campaignId] || {};
     var reviewed = commentary.reviewedOn;
-    $("reviewed").textContent = reviewed ? "Written by Lean In Digital on " + dateLong(reviewed) + ". The figures above update daily; this commentary is updated when we review the account." : "";
+    $("reviewed").textContent = reviewed ? "Written by Elevate Marketing on " + dateLong(reviewed) + ". The figures above update daily; this commentary is updated when we review the account." : "";
     function items(list) { return (list || []).map(function (s) { return "<li><div><h4>" + esc(s.title) + "</h4><p>" + esc(s.body) + "</p></div></li>"; }).join(""); }
     $("findings").innerHTML = items(c.findings);
     $("next-steps").innerHTML = items(c.nextSteps);

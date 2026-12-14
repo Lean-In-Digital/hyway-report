@@ -1,6 +1,6 @@
 # Hyway Ramps Meta Ads report
 
-A one-page performance report for Hyway Ramps' two Meta campaigns, built on the same setup as the Lodg report. Published with GitHub Pages.
+A one-page performance report for Hyway Ramps' two Meta campaigns. Published with GitHub Pages.
 
 ## Campaigns
 
@@ -22,11 +22,10 @@ The campaign and date range are kept in the URL, for example `#c=sxs&range=last7
 
 ## One-time setup
 
-1. Create a new repo (for example `lean-in-digital/hyway-report`) and push this folder to `main`.
-2. In Meta Business Settings, give a system user access to the Hyway ad account (act_450804444047757) with "View performance", and generate a token with `ads_read` and no expiry. The Lodg system user can be reused if it has access to the Hyway account.
-3. Add it as the repo secret `META_ACCESS_TOKEN`.
-4. In Settings, Pages, set Source to GitHub Actions.
-5. Run the workflow once by hand.
+1. In Meta Business Settings, give a system user access to the Hyway ad account (act_450804444047757) with "View performance", and generate a token with `ads_read` and no expiry.
+2. Add it as the repo secret `META_ACCESS_TOKEN`.
+3. In Settings, Pages, set Source to GitHub Actions.
+4. Run the workflow once by hand.
 
 ## Definitions
 
